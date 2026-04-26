@@ -1,4 +1,3 @@
-// components/TodayInput.tsx
 'use client'
 
 import { useState } from 'react'
@@ -45,51 +44,58 @@ export function TodayInput({ initialWeight, initialSteps }: Props) {
 
   return (
     <section>
-      <h2 className="text-lg font-semibold text-gray-700 mb-3">יומן היום</h2>
-      <form onSubmit={handleSubmit}>
-        <div className="grid grid-cols-2 gap-4">
-          <div className="bg-white rounded-2xl p-4 shadow-sm text-center">
-            <div className="flex justify-center mb-2">
-              <ScaleIllustration size={44} />
+      <h2 className="text-xl font-black text-gray-900 mb-4">יומן היום</h2>
+
+      {/* Dark featured card */}
+      <div className="bg-gray-900 rounded-3xl p-5 text-white">
+        <form onSubmit={handleSubmit}>
+          <div className="grid grid-cols-2 gap-4 mb-5">
+
+            {/* Weight input */}
+            <div className="bg-white/10 rounded-2xl p-4 text-center">
+              <div className="flex justify-center mb-3">
+                <ScaleIllustration size={44} />
+              </div>
+              <p className="text-white/60 text-xs font-medium mb-2">משקל (ק&quot;ג)</p>
+              <input
+                type="number"
+                step="0.1"
+                min="0"
+                max="300"
+                value={weight}
+                onChange={(e) => setWeight(e.target.value)}
+                placeholder="85.0"
+                className="w-full text-center bg-transparent text-white text-2xl font-black focus:outline-none placeholder-white/30"
+              />
             </div>
-            <label className="block text-sm font-medium text-gray-600 mb-1">
-              משקל (ק&quot;ג)
-            </label>
-            <input
-              type="number"
-              step="0.1"
-              min="0"
-              max="300"
-              value={weight}
-              onChange={(e) => setWeight(e.target.value)}
-              placeholder="85.0"
-              className="w-full text-center px-2 py-2 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-teal-400 text-lg font-medium"
-            />
-          </div>
-          <div className="bg-white rounded-2xl p-4 shadow-sm text-center">
-            <div className="flex justify-center mb-2">
-              <SneakerIllustration size={44} />
+
+            {/* Steps input */}
+            <div className="bg-sky-400/20 rounded-2xl p-4 text-center">
+              <div className="flex justify-center mb-3">
+                <SneakerIllustration size={44} />
+              </div>
+              <p className="text-white/60 text-xs font-medium mb-2">צעדים</p>
+              <input
+                type="number"
+                min="0"
+                max="100000"
+                value={steps}
+                onChange={(e) => setSteps(e.target.value)}
+                placeholder="8000"
+                className="w-full text-center bg-transparent text-white text-2xl font-black focus:outline-none placeholder-white/30"
+              />
             </div>
-            <label className="block text-sm font-medium text-gray-600 mb-1">צעדים</label>
-            <input
-              type="number"
-              min="0"
-              max="100000"
-              value={steps}
-              onChange={(e) => setSteps(e.target.value)}
-              placeholder="8000"
-              className="w-full text-center px-2 py-2 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-teal-400 text-lg font-medium"
-            />
           </div>
-        </div>
-        <button
-          type="submit"
-          disabled={saving}
-          className="mt-4 w-full py-3 bg-teal-400 text-white rounded-xl font-medium text-base hover:bg-teal-500 transition-colors disabled:opacity-50"
-        >
-          {saving ? 'שומר...' : saved ? '✓ נשמר!' : 'שמור היום'}
-        </button>
-      </form>
+
+          <button
+            type="submit"
+            disabled={saving}
+            className="w-full py-4 bg-white text-gray-900 rounded-full font-bold text-base hover:bg-gray-100 transition-colors disabled:opacity-50"
+          >
+            {saving ? 'שומר...' : saved ? '✓ נשמר!' : 'שמור היום'}
+          </button>
+        </form>
+      </div>
     </section>
   )
 }

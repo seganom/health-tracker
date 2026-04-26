@@ -1,4 +1,3 @@
-// components/LoginForm.tsx
 'use client'
 
 import { useState } from 'react'
@@ -33,22 +32,22 @@ export function LoginForm() {
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
       <div>
-        <label className="block text-sm font-medium text-gray-700 mb-1">אימייל</label>
+        <label className="block text-xs font-semibold text-gray-400 uppercase tracking-widest mb-2">אימייל</label>
         <input
           type="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          className="w-full px-4 py-2 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-teal-400"
+          className="w-full px-4 py-3 bg-gray-100 rounded-2xl text-gray-900 focus:outline-none focus:ring-2 focus:ring-gray-900 text-sm"
           required
         />
       </div>
       <div>
-        <label className="block text-sm font-medium text-gray-700 mb-1">סיסמה</label>
+        <label className="block text-xs font-semibold text-gray-400 uppercase tracking-widest mb-2">סיסמה</label>
         <input
           type="password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
-          className="w-full px-4 py-2 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-teal-400"
+          className="w-full px-4 py-3 bg-gray-100 rounded-2xl text-gray-900 focus:outline-none focus:ring-2 focus:ring-gray-900 text-sm"
           required
         />
       </div>
@@ -56,7 +55,7 @@ export function LoginForm() {
       <button
         type="submit"
         disabled={loading}
-        className="w-full py-3 bg-teal-400 text-white rounded-xl font-medium text-base hover:bg-teal-500 transition-colors disabled:opacity-50"
+        className="w-full py-4 bg-gray-900 text-white rounded-full font-bold text-base hover:bg-gray-800 transition-colors disabled:opacity-50 mt-2"
       >
         {loading ? 'מתחבר...' : 'התחבר'}
       </button>

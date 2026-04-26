@@ -26,9 +26,12 @@ export default async function Dashboard() {
   const todayLog = allLogs.find((l) => l.date === today) ?? null
 
   return (
-    <main className="max-w-md mx-auto px-4 py-6 space-y-8 pb-16">
-      <header className="flex justify-between items-center">
-        <h1 className="text-2xl font-bold text-gray-800">מעקב בריאות</h1>
+    <main className="max-w-md mx-auto px-5 pt-8 pb-16 space-y-8 bg-white min-h-screen">
+      <header className="flex justify-between items-start">
+        <div>
+          <h1 className="text-3xl font-black text-gray-900">שלום! 👋</h1>
+          <p className="text-gray-400 text-sm mt-1">בוא נראה איך אתה מתקדם</p>
+        </div>
         <LogoutButton />
       </header>
 
