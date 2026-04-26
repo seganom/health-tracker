@@ -49,7 +49,7 @@ export function StepsCharts({ logs, weeklyAverages }: Props) {
             <XAxis dataKey="date" tick={{ fontSize: 10 }} />
             <YAxis tick={{ fontSize: 10 }} />
             <Tooltip
-              formatter={(value: number) => [value.toLocaleString('he-IL'), 'צעדים']}
+              formatter={(value) => [typeof value === 'number' ? value.toLocaleString('he-IL') : value, 'צעדים']}
             />
             <Line
               type="monotone"
@@ -72,7 +72,7 @@ export function StepsCharts({ logs, weeklyAverages }: Props) {
               <XAxis dataKey="week" tick={{ fontSize: 10 }} />
               <YAxis tick={{ fontSize: 10 }} />
               <Tooltip
-                formatter={(value: number) => [value.toLocaleString('he-IL'), 'ממוצע']}
+                formatter={(value) => [typeof value === 'number' ? value.toLocaleString('he-IL') : value, 'ממוצע']}
               />
               <Bar dataKey="steps" fill="#2DD4BF" radius={[4, 4, 0, 0]} />
             </BarChart>

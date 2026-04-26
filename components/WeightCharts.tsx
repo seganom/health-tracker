@@ -49,7 +49,7 @@ export function WeightCharts({ logs, weeklyAverages }: Props) {
             <XAxis dataKey="date" tick={{ fontSize: 10 }} />
             <YAxis tick={{ fontSize: 10 }} domain={['auto', 'auto']} />
             <Tooltip
-              formatter={(value: number) => [`${value} ק"ג`, 'משקל']}
+              formatter={(value) => [`${value} ק"ג`, 'משקל']}
             />
             <Line
               type="monotone"
@@ -72,7 +72,7 @@ export function WeightCharts({ logs, weeklyAverages }: Props) {
               <XAxis dataKey="week" tick={{ fontSize: 10 }} />
               <YAxis tick={{ fontSize: 10 }} domain={['auto', 'auto']} />
               <Tooltip
-                formatter={(value: number) => [`${value} ק"ג`, 'ממוצע']}
+                formatter={(value) => [`${value} ק"ג`, 'ממוצע']}
               />
               <Bar dataKey="weight" fill="#2DD4BF" radius={[4, 4, 0, 0]} />
             </BarChart>
