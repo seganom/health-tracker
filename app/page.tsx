@@ -1,21 +1,11 @@
 // app/page.tsx
 import { redirect } from 'next/navigation'
-import dynamic from 'next/dynamic'
 import { createClient } from '@/lib/supabase/server'
 import { groupByWeek, todayISO } from '@/lib/utils'
 import { TodayInput } from '@/components/TodayInput'
 import { HistoryLog } from '@/components/HistoryLog'
 import { LogoutButton } from '@/components/LogoutButton'
-
-const WeightCharts = dynamic(
-  () => import('@/components/WeightCharts').then((m) => m.WeightCharts),
-  { ssr: false }
-)
-
-const StepsCharts = dynamic(
-  () => import('@/components/StepsCharts').then((m) => m.StepsCharts),
-  { ssr: false }
-)
+import { DashboardCharts } from '@/components/DashboardCharts'
 
 export default async function Dashboard() {
   const supabase = await createClient()
@@ -47,9 +37,7 @@ export default async function Dashboard() {
         initialSteps={todayLog?.steps ?? null}
       />
 
-      <WeightCharts logs={allLogs} weeklyAverages={weeklyAverages} />
-
-      <StepsCharts logs={allLogs} weeklyAverages={weeklyAverages} />
+      <DashboardCharts logs={allLogs} weeklyAverages={weeklyAverages} />
 
       <HistoryLog logs={allLogs} />
     </main>
